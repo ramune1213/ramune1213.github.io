@@ -5,6 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="style.css" rel="stylesheet">
     <title>らむねのポートフォリオ</title>
+
+    <!-- ダークモード用のスタイル(style.cssの後に読み込むので、既存の設定を上書きできます) -->
+    <style>
+      body {
+        transition: background 0.3s, color 0.3s;
+      }
+
+      body.dark {
+        background: #121212;
+        color: #e6e6e6;
+        color-scheme: dark;
+      }
+      body.dark a {
+        color: #8ab4f8;
+      }
+      body.dark table,
+      body.dark th,
+      body.dark td {
+        border-color: #555;
+      }
+      body.dark img {
+        filter: brightness(0.9);
+      }
+
+      #theme-toggle {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 1000;
+        font-size: 20px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        background: #eeeeee;
+      }
+      body.dark #theme-toggle {
+        background: #333333;
+      }
+    </style>
   </head>
   <body>
     <button id="theme-toggle" aria-label="ダークモード切り替え">🌙</button>
@@ -64,5 +104,33 @@
     <h3>Open Processing</h3>
    <iframe src="https://openprocessing.org/sketch/3073249/embed/" width="400" height="400">
    </iframe>
+
+    <script>
+      const btn = document.getElementById('theme-toggle');
+      const body = document.body;
+
+      // 初回: 保存済みの設定を優先し、なければOSの設定に合わせる
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch (e) {}
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        body.classList.add('dark');
+      }
+      updateIcon();
+
+      btn.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+        } catch (e) {}
+        updateIcon();
+      });
+
+      function updateIcon() {
+        btn.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+      }
+    </script>
   </body>
 </html>
