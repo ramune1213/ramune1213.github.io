@@ -25,6 +25,13 @@
       body.dark td {
         border-color: #555;
       }
+      /* style.cssで表の行に白・薄グレーの背景が付いているため上書き */
+      body.dark tr {
+        background-color: #1e1e1e;
+      }
+      body.dark tr:nth-child(2n) {
+        background-color: #262626;
+      }
       body.dark img {
         filter: brightness(0.9);
       }
